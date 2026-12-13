@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL3/SDL.h>
-#include <iostream>
+#include "ErrorHandling.h"
+//#include <iostream>
 
 class Window {
 public:
@@ -8,14 +9,20 @@ public:
 		SDLWindow = SDL_CreateWindow(
 			"Hello Window",
 			700, 300,
-			SDL_WINDOW_RESIZABLE
+			SDL_WINDOW_METAL
 		);
+	
+		// Check for errors in window creation
+	#ifdef ERROR_LOGGING
+		CheckSDLError("Creating Window");
+	#endif
 
 		// Get the window surface's pixel format details
 		const auto* format_details{
 			SDL_GetPixelFormatDetails(GetSurface()->format)
 		};
 
+		// Initialize the window with a dark gray surface
 		SDL_FillSurfaceRect(
 			GetSurface(),
 			nullptr,
@@ -25,10 +32,16 @@ public:
 		SDL_UpdateWindowSurface(SDLWindow);
 	}
 
+	// Retrieve the window's current surface pointer
 	SDL_Surface* GetSurface() const {
-		return SDL_GetWindowSurface(SDLWindow);
+		SDL_Surface* surface = SDL_GetWindowSurface(SDLWindow);
+	#ifdef ERROR_LOGGING
+		CheckSDLError("Getting Surface");
+	#endif
+		return surface;
 	}
 
+	// Manage memory / destructor
 	Window(const Window&) = delete;
 	Window& operator=(const Window&) = delete;
 

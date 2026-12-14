@@ -40,6 +40,7 @@ public:
 			SDL_MapRGB(pixel_format, nullptr, r, g, b)
 		);
 	}
+
 private:
 	SDL_Rect rectangle;
 	SDL_Color color{255, 0, 0, 255};

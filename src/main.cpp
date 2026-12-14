@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 #include "window.h"
-#include "rectangle.h"
+#include "UI.h"
 //#include<SDL3_image/SDL_image.h>
 //#include<SDL3_ttf/SDL_ttf.h>
 using namespace std;
@@ -62,25 +62,25 @@ int main(int, char**) {
 	SDL_Init(SDL_INIT_VIDEO);
 	Window game_window;
 	SDL_Event event;
-	Rectangle rectangle{SDL_Rect{50, 50, 50, 50}};
+	UI UI_manager;
 
 	// Application loop
 	while (true) {
 		// Process all events
 		while (SDL_PollEvent(&event)) {
+			UI_manager.handle_event(event);
+			handle_event(event, game_window);
 			if (event.type == SDL_EVENT_QUIT) {
 				SDL_Quit;
 				return 0;
 			}
-			rectangle.handle_event(event);
-			handle_event(event, game_window);
 		}
 
 		// Update objects
 
 		// Render frame
 		game_window.render();
-		rectangle.render(game_window.GetSurface());
+		UI_manager.render(game_window.GetSurface());
 		game_window.update();
 	}
 

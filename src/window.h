@@ -8,7 +8,7 @@ public:
 	Window() {
 		SDLWindow = SDL_CreateWindow(
 			"Hello Window",
-			700, 300, 
+			get_width(), get_height(), 
 			0
 		);
 	
@@ -17,6 +17,9 @@ public:
 		CheckSDLError("Creating Window");
 	#endif
 	}
+
+	int get_width() const { return 700; }
+	int get_height() const { return 300; }
 
 	void render() {
 		// Get the window surface's pixel format details

@@ -8,8 +8,8 @@ public:
 	Window() {
 		SDLWindow = SDL_CreateWindow(
 			"Hello Window",
-			700, 300,
-			SDL_WINDOW_METAL
+			700, 300, 
+			0
 		);
 	
 		// Check for errors in window creation

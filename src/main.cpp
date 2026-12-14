@@ -2,7 +2,8 @@
 #include<SDL3/SDL_main.h>
 #include <iostream>
 #include <string>
-#include "Window.h"
+#include "window.h"
+#include "rectangle.h"
 //#include<SDL3_image/SDL_image.h>
 //#include<SDL3_ttf/SDL_ttf.h>
 using namespace std;
@@ -32,13 +33,13 @@ void handle_mouse_input(SDL_MouseButtonEvent& event) {
 	} else if ( event.button == SDL_BUTTON_RIGHT) {
 		cout << "Right button released\n";
 	} else if ( event.button == SDL_BUTTON_X1 && event.down) {
-		cout << "Forward button pressed\n";
-	} else if ( event.button == SDL_BUTTON_X1) {
-		cout << "Forward button released\n";
-	} else if ( event.button == SDL_BUTTON_X2 && event.down) {
 		cout << "Back button pressed\n";
-	} else if ( event.button == SDL_BUTTON_X2) {
+	} else if ( event.button == SDL_BUTTON_X1) {
 		cout << "Back button released\n";
+	} else if ( event.button == SDL_BUTTON_X2 && event.down) {
+		cout << "Forward button pressed\n";
+	} else if ( event.button == SDL_BUTTON_X2) {
+		cout << "Forward button released\n";
 	}
 }
 
@@ -61,6 +62,7 @@ int main(int, char**) {
 	SDL_Init(SDL_INIT_VIDEO);
 	Window game_window;
 	SDL_Event event;
+	Rectangle rectangle{SDL_Rect{50, 50, 50, 50}};
 
 	// Application loop
 	while (true) {
@@ -70,6 +72,7 @@ int main(int, char**) {
 				SDL_Quit;
 				return 0;
 			}
+			rectangle.handle_event(event);
 			handle_event(event, game_window);
 		}
 
@@ -77,7 +80,7 @@ int main(int, char**) {
 
 		// Render frame
 		game_window.render();
-		// [Draw the back buffer]
+		rectangle.render(game_window.GetSurface());
 		game_window.update();
 	}
 

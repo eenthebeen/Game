@@ -16,19 +16,23 @@ public:
 	#ifdef ERROR_LOGGING
 		CheckSDLError("Creating Window");
 	#endif
+	}
 
+	void render() {
 		// Get the window surface's pixel format details
 		const auto* format_details{
 			SDL_GetPixelFormatDetails(GetSurface()->format)
 		};
 
-		// Initialize the window with a dark gray surface
+		// Clear the buffer with [dark gray]
 		SDL_FillSurfaceRect(
 			GetSurface(),
 			nullptr,
 			SDL_MapRGB(format_details, nullptr, 50, 50, 50)
 		);
+	}
 
+	void update() {
 		SDL_UpdateWindowSurface(SDLWindow);
 	}
 

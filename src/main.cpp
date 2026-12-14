@@ -37,7 +37,9 @@ int main(int, char**) {
 		// Update objects
 
 		// Render frame
-		
+		game_window.render();
+		// [Draw the back buffer]
+		game_window.update();
 	}
 
 	// Shutdown (unreachable with SDL_EVENT_QUIT detection)
